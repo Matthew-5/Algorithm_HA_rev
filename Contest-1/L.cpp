@@ -7,9 +7,9 @@ bool CanKeep(const std::string& s, const std::string& t,
   int n = static_cast<int>(s.size());
   int m = static_cast<int>(t.size());
   int j = 0;
-  for (int i = 0; i < n && j < m; i++) {
+  for (int i = 0; i < n && j < m; ++i) {
     if (remove_time[i] > count && s[i] == t[j]) {
-      j++;
+      ++j;
     }
   }
   return j == m;
@@ -17,7 +17,7 @@ bool CanKeep(const std::string& s, const std::string& t,
 
 int main() {
   std::ios_base::sync_with_stdio(false);
-  std::cin.tie(0);
+  std::cin.tie(nullptr);
 
   std::string s;
   std::string t;
@@ -25,7 +25,7 @@ int main() {
 
   int n = static_cast<int>(s.size());
   std::vector<int> remove_time(n);
-  for (int i = 1; i <= n; i++) {
+  for (int i = 1; i <= n; ++i) {
     int p;
     std::cin >> p;
     remove_time[p - 1] = i;
