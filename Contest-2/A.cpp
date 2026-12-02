@@ -18,17 +18,17 @@ void MergeSort(std::vector<Segment>& segments, std::vector<Segment>& temp,
 
   int i = left;
   int j = middle;
-  for (int k = left; k < right; k++) {
+  for (int k = left; k < right; ++k) {
     if (j == right || (i < middle && segments[i].l <= segments[j].l)) {
       temp[k] = segments[i];
-      i++;
+      ++i;
     } else {
       temp[k] = segments[j];
-      j++;
+      ++j;
     }
   }
 
-  for (int k = left; k < right; k++) {
+  for (int k = left; k < right; ++k) {
     segments[k] = temp[k];
   }
 }
@@ -38,7 +38,7 @@ int main() {
   std::cin >> n;
 
   std::vector<Segment> segments(n);
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cin >> segments[i].l >> segments[i].r;
   }
 
@@ -46,7 +46,7 @@ int main() {
   MergeSort(segments, temp, 0, n);
 
   std::vector<Segment> ans;
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     if (ans.empty() || segments[i].l > ans.back().r) {
       ans.push_back(segments[i]);
     } else if (segments[i].r > ans.back().r) {
@@ -55,7 +55,7 @@ int main() {
   }
 
   std::cout << ans.size() << "\n";
-  for (int i = 0; i < static_cast<int>(ans.size()); i++) {
+  for (int i = 0; i < static_cast<int>(ans.size()); ++i) {
     std::cout << ans[i].l << " " << ans[i].r << "\n";
   }
 }
