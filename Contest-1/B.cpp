@@ -3,13 +3,14 @@
 #include <iostream>
 #include <vector>
 
+const int cprecision = 10;
+
 int main() {
-  const int cPrecision = 10;
   int n;
   std::cin >> n;
 
   std::vector<double> sum(n + 1);
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     double x;
     std::cin >> x;
     sum[i + 1] = sum[i] + std::log(x);
@@ -18,9 +19,9 @@ int main() {
   int q;
   std::cin >> q;
   std::cout << std::fixed;
-  std::cout.precision(cPrecision);
+  std::cout.precision(cprecision);
 
-  for (int i = 0; i < q; i++) {
+  for (int i = 0; i < q; ++i) {
     int l;
     int r;
     std::cin >> l >> r;
